@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" routerLink="/home">
+      <span class="brand-dot"></span>{{title()}}
+    </a>
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link muted" routerLink="/home">Home</a></li>
+        @if(authSrc.isLoggedIn()) {
+        @if(authSrc.isAdmin()) {
+        <li class="nav-item"><a class="nav-link muted" routerLink="event-list">Event List</a></li>
+        }
+        @else {
+        <li class="nav-item"><a class="nav-link muted" routerLink="my-registrations">My
+            Registrations</a></li>
+        }
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle muted" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+            {{ authSrc.email() | uppercase }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+          </ul>
+        </li>
+        }
+        @else {
+        <li class="nav-item"><a class="btn btn-outline-glass ms-lg-2" routerLink="login">Login</a></li>
+        <li class="nav-item"><a class="btn btn-gradient ms-lg-2" routerLink="register">Register</a></li>
+        }
+        <li class="nav-item">
+          <button class="btn btn-outline-glass ms-lg-2" (click)="toggleTheme()" type="button">🌙 /
+            ☀️</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<router-outlet />

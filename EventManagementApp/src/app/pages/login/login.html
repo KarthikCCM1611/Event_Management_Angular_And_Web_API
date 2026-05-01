@@ -1,0 +1,59 @@
+<main class="container container-narrow py-5">
+    <div class="card card-glass">
+        <div class="card-body p-4 p-md-5">
+            <h2 class="mb-1">Welcome back</h2>
+            <p class="muted">Login to register events & view your registrations.</p>
+
+            <form class="mt-4" [formGroup]="loginForm">
+                <div class="mb-3">
+                    <label class="form-label muted">Email</label>
+                    <input type="email" class="form-control" formControlName="email" placeholder="Enter email"
+                        [class.is-invalid]="email?.invalid && (email?.touched || email?.dirty)">
+                    @if (email?.errors && (email?.touched || email?.dirty)) {
+                    <div class="invalid-feedback">
+                        @if(email?.errors?.['required']) {
+                        <span>Email is required.</span>
+                        }
+                        @else if (email?.errors?.['email']) {
+                        <span>Enter a valid email address.</span>
+                        }
+                    </div>
+                    }
+                </div>
+                <div class="mb-3">
+                    <label class="form-label muted">Password</label>
+                    <input type="password" class="form-control" formControlName="password" placeholder="Enter password"
+                        [class.is-invalid]="password?.invalid && (password?.touched || password?.dirty)">
+                    @if (password?.errors && (password?.touched || password?.dirty)) {
+                    <div class="invalid-feedback">
+                        @if (password?.errors?.['required']) {
+                        <span>Password is required.</span>
+                        }
+                        @else if (password?.errors?.['minlength']) {
+                        <span>Password must be at least 6 characters.</span>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button class="btn btn-gradient btn-lg" type="button" (click)="onLogin()"
+                        [disabled]="loginForm.invalid || submitting()">
+                        @if (!submitting()) {
+                        <span>Login</span>
+                        }
+                        @else if (submitting()) {
+                        <span>Logging in…</span>
+                        }
+                    </button>
+                </div>
+
+                <div class="text-center mt-3">
+                    <span class="muted">New user?</span>
+                    <a routerLink="/register" class="ms-1">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>

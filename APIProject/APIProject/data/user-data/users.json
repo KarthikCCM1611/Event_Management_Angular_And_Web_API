@@ -1,0 +1,20 @@
+[
+  {
+    "Id": "43b6170d-232e-4220-a7f7-af24f8d50d9a",
+    "Name": "Admin",
+    "Email": "admin@gmail.com",
+    "Password": "Admin@123",
+    "PhoneNo": "9638527410",
+    "City": "Chennai",
+    "Role": 0
+  },
+  {
+    "Id": "2244ba64-bdb9-41e4-a6dd-a8ea9abdf744",
+    "Name": "User1",
+    "Email": "user1@gmail.com",
+    "Password": "user123",
+    "PhoneNo": "1234568971",
+    "City": "Chennai",
+    "Role": 1
+  }
+]

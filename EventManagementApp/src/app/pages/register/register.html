@@ -1,0 +1,100 @@
+<main class="container container-narrow py-5">
+    <div class="card card-glass">
+        <div class="card-body p-4 p-md-5">
+            <h2 class="mb-1">Create your account</h2>
+            <p class="muted">Register to manage your event registrations.</p>
+
+            <form class="mt-4" #regForm="ngForm">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label muted">User Name</label>
+                        <input class="form-control" name="name" placeholder="Enter your name" [(ngModel)]="registerObj.name"
+                            #name="ngModel" required minlength="2">
+                        @if(name.invalid && (name.dirty || name.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(name.errors?.['required']) {
+                            <small>Name is required.</small>
+                            }
+                            @else if (name.errors?.['minlength']) {
+                            <small>Name must be at least 2 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label muted">Phone Number</label>
+                        <input class="form-control" name="phoneNo" placeholder="10-digit number" [(ngModel)]="registerObj.phoneNo"
+                            #phoneNo="ngModel" required pattern="^[0-9]{10}$">
+                        @if(phoneNo.invalid && (phoneNo.dirty || phoneNo.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(phoneNo.errors?.['required']) {
+                            <small>Phone number is required.</small>
+                            }
+                            @else if (phoneNo.errors?.['pattern']) {
+                            <small>Enter a valid 10-digit number.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label muted">Email</label>
+                        <input type="email" class="form-control" name="email" placeholder="name@example.com"
+                            [(ngModel)]="registerObj.email" #email="ngModel" required email>
+                        @if(email.invalid && (email.dirty || email.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(email.errors?.['required']) {
+                            <small>Email is required.</small>
+                            }
+                            @else if (email.errors?.['email']) {
+                            <small>Enter a valid email address.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label muted">City</label>
+                        <input class="form-control" name="city" placeholder="Enter City" [(ngModel)]="registerObj.city"
+                            #city="ngModel" required minlength="2">
+                        @if(city.invalid && (city.dirty || city.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(city.errors?.['required']) {
+                            <small>City is required.</small>
+                            }
+                            @else if (city.errors?.['minlength']) {
+                            <small>City must be at least 2 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label muted">Password</label>
+                        <input type="password" class="form-control" name="password" placeholder="Enter password"
+                            [(ngModel)]="registerObj.password" #password="ngModel" required minlength="6">
+                        @if(password.invalid && (password.dirty || password.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(password.errors?.['required']) {
+                            <small>Password is required.</small>
+                            }
+                            @else if (password.errors?.['minlength']) {
+                            <small>Password must be at least 6 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-12 d-grid mt-2">
+                        <button type="button" (click)="onRegister(regForm)"
+                            [disabled]="regForm.invalid"
+                            class="btn btn-gradient btn-lg">Register</button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <span class="muted">Already have an account?</span>
+                    <a routerLink="/login" class="ms-1">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>

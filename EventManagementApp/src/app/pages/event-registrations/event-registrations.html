@@ -1,0 +1,56 @@
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h2 class="mb-1">Event Registrations</h2>
+            <p class="muted mb-0">View registered students per event.</p>
+        </div>
+
+        <select class="form-select" style="max-width: 320px;">
+            <option selected>AI Innovation Hackathon</option>
+            <option>Full‑Stack Bootcamp</option>
+            <option>UI/UX Design Sprint</option>
+        </select>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card card-glass">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="mb-1">Karthik</h5>
+                            <div class="muted small">Age: 20 • Phone: 9876543210</div>
+                        </div>
+                        <span class="badge badge-soft">REG-10021</span>
+                    </div>
+                    <hr class="border-opacity-25">
+                    <div class="muted small">
+                        <div><b>College:</b> ABC Engineering College</div>
+                        <div><b>College ID:</b> CSE2026-01</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card card-glass">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="mb-1">Priya</h5>
+                            <div class="muted small">Age: 19 • Phone: 9123456780</div>
+                        </div>
+                        <span class="badge badge-soft">REG-10022</span>
+                    </div>
+                    <hr class="border-opacity-25">
+                    <div class="muted small">
+                        <div><b>College:</b> XYZ Arts & Science College</div>
+                        <div><b>College ID:</b> IT2026-09</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>

@@ -1,0 +1,65 @@
+<main class="container py-4">
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-1">Manage Events</h2>
+            <p class="muted mb-0">Create, edit and delete events.</p>
+        </div>
+        <a class="btn btn-gradient" [routerLink]="['/', 'manage-event', 0]">+ Create Event</a>
+    </div>
+
+    <div class="row g-4">
+        @for(evt of eventList(); track $index) {
+        <div class="col-lg-6">
+            <div class="card card-glass h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="mb-1 muted">{{evt.name}}</h5>
+                            <div class="muted small">Max: {{evt.maxNoOfParticipants}} • {{evt.startDate | date}} →
+                                {{evt.endDate | date}}</div>
+                        </div>
+                        <!-- <span [class]="getEventStatus(evt.startDate, evt.endDate, true)">{{getEventStatus(evt.startDate, evt.endDate, false)}}</span> -->
+                        @if (evt.status ===  1) {
+                        <span class="badge badge-upcoming h-100">Upcoming</span>
+                        }
+                        @else if (evt.status === 2) {
+                        <span class="badge badge-soft h-100">Ongoing</span>
+                        }
+                        @else {
+                        <span class="badge badge-complete h-100">Completed</span>
+                        }
+                    </div>
+
+                    <p class="muted small mt-2">
+                        {{evt.description}}
+                    </p>
+
+                    <div class="d-flex gap-2 justify-content-end mt-3">
+                        <button class="btn btn-outline-glass" [disabled]="evt.status !== 1" [routerLink]="['/', 'manage-event', evt.id]">Edit</button>
+                        <button class="btn btn-outline-glass" (click)="deleteClicked(evt.id)" [disabled]="evt.status !== 1" type="button" data-bs-toggle="modal"
+                            data-bs-target="#deleteModal">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>
+<!-- Delete modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-glass">
+            <div class="modal-body p-4">
+                <h5 class="muted">Delete event?</h5>
+                <p class="muted mb-0">Do you want delete this event.</p>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button class="btn btn-outline-glass" data-bs-dismiss="modal" (click)="cancelClicked()">Cancel</button>
+                    <button class="btn btn-gradient" data-bs-dismiss="modal" (click)="deleteEvent()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

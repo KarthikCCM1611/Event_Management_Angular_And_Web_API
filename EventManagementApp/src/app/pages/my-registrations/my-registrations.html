@@ -1,0 +1,78 @@
+<main class="container container-narrow py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-1">My Registered Events</h2>
+            <p class="muted mb-0">Your submitted registrations (UI preview).</p>
+        </div>
+        <a class="btn btn-gradient" routerLink="/home">+ Register Another Event</a>
+    </div>
+
+    @for(evt of eventRegistrations(); track $index) {
+    <div class="card card-glass mt-2">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div>
+                    <h5 class="mb-1 muted">{{evt.eventName}}</h5>
+                    <div class="muted small">Student: {{evt.userName}} • College: {{evt.collegeName}}</div>
+                </div>
+                <div class="text-end">
+                    @if (evt.eventStatus === 1) {
+                    <span class="badge badge-upcoming">Upcoming</span>
+                    }
+                    @else if (evt.eventStatus === 2) {
+                    <span class="badge badge-soft">Ongoing</span>
+                    }
+                    @else {
+                    <span class="badge badge-complete">Completed</span>
+                    }
+                    <!-- <div class="muted small">Roll No: {{evt.rollNo}}</div> -->
+                </div>
+            </div>
+
+            <hr class="border-opacity-25">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="fw-bold muted">Student Details</div>
+                        <div class="muted">Phone: {{evt.phoneNo}}</div>
+                        <div class="muted">College ID: {{evt.rollNo}}</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="fw-bold muted">Event Schedule</div>
+                        <div class="muted">Start: {{evt.startDate | date}}</div>
+                        <div class="muted">End: {{evt.endDate | date}} </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end mt-3">
+                <!-- <button class="btn btn-outline-glass" type="button">Download Receipt</button> -->
+                <button class="btn btn-outline-glass" (click)="cancelClicked(evt.eventId)"
+                    type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Cancel
+                    Registration</button>
+            </div>
+        </div>
+    </div>
+    }
+
+</main>
+<!-- Delete modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-glass">
+            <div class="modal-body p-4">
+                <h5 class="muted">Delete registration?</h5>
+                <p class="muted mb-0">Do you want to delete this registration?</p>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button class="btn btn-outline-glass" data-bs-dismiss="modal"
+                        (click)="cancelRegistartion()">Yes</button>
+                    <button class="btn btn-gradient" data-bs-dismiss="modal" (click)="closeClicked()">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>

@@ -1,0 +1,152 @@
+<main class="container container-narrow py-4">
+    <div class="card card-glass">
+        <div class="card-header">
+            @if (eventId() === "0") {
+            <h4 class="mb-0"> Create Event</h4>
+            }
+            @else {
+            <h4 class="mb-0"> Edit Event</h4>
+            }
+        </div>
+
+        <div class="card-body">
+            <form #eventForm="ngForm">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label muted">Event Name</label>
+                        <input class="form-control" name="name" [(ngModel)]="eventObj().name"
+                            placeholder="Enter event name" #name="ngModel" required minlength="4">
+                        @if(name.invalid && (name.dirty || name.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(name.errors?.['required']) {
+                            <small>Event name is required.</small>
+                            }
+                            @else if (name.errors?.['minlength']) {
+                            <small>Event name must be at least 4 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label muted">Short Description</label>
+                        <input class="form-control" name="shortDescription" [(ngModel)]="eventObj().shortDescription"
+                            placeholder="1 line summary" #shortDesc="ngModel" required maxlength="40">
+                        @if(shortDesc.invalid && (shortDesc.dirty || shortDesc.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(shortDesc.errors?.['required']) {
+                            <small>Short description is required.</small>
+                            }
+                            @else if (shortDesc.errors?.['maxlength']) {
+                            <small>Short description must be less than 40 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label muted">Full Description</label>
+                        <textarea class="form-control" name="description" [(ngModel)]="eventObj().description" rows="4"
+                            placeholder="Enter complete event details..." #description="ngModel" required
+                            minlength="10"></textarea>
+                        @if(description.invalid && (description.dirty || description.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(description.errors?.['required']) {
+                            <small>Description is required.</small>
+                            }
+                            @else if (description.errors?.['minlength']) {
+                            <small>Description must be at least 10 characters.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label muted">Start Date</label>
+                        @if(eventId() === "0") {
+                        <input type="date" class="form-control" name="startDate" [(ngModel)]="eventObj().startDate"
+                            #startDate="ngModel" required>
+                        @if(startDate.invalid && (startDate.dirty || startDate.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(startDate.errors?.['required']) {
+                            <small>Start Date is required.</small>
+                            }
+                        </div>
+                        }
+                        }
+                        @else {
+                        <input type="date" class="form-control" name="startDate"
+                            [ngModel]="eventObj().startDate | isoToDateInput"
+                            (ngModelChange)="onStartDateChange($event)" #startDate="ngModel" required>
+                        @if(startDate.invalid && (startDate.dirty || startDate.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(startDate.errors?.['required']) {
+                            <small>Start Date is required.</small>
+                            }
+                        </div>
+                        }
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label muted">End Date</label>
+                        @if(eventId() === "0") {
+                        <input type="date" class="form-control" name="endDate" [(ngModel)]="eventObj().endDate"
+                            #endDate="ngModel" required>
+                        @if(endDate.invalid && (endDate.dirty || endDate.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(endDate.errors?.['required']) {
+                            <small>End Date is required.</small>
+                            }
+                        </div>
+                        }
+                        }
+                        @else {
+                        <input type="date" class="form-control" name="endDate"
+                            [ngModel]="eventObj().endDate | isoToDateInput" (ngModelChange)="onEndDateChange($event)"
+                            #endDate="ngModel" required>
+                        @if(endDate.invalid && (endDate.dirty || endDate.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(endDate.errors?.['required']) {
+                            <small>End Date is required.</small>
+                            }
+                        </div>
+                        }
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label muted">Max No. of Participants</label>
+                        <input type="number" class="form-control" name="maxNoOfParticipants"
+                            [(ngModel)]="eventObj().maxNoOfParticipants" min="1" placeholder="e.g., 120" required
+                            #maxNoOfParticipants="ngModel">
+                        @if(maxNoOfParticipants.invalid && (maxNoOfParticipants.dirty || maxNoOfParticipants.touched)) {
+                        <div class="mt-1 text-warning">
+                            @if(maxNoOfParticipants.errors?.['required']) {
+                            <small>Maximum No Of Participants is required.</small>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <!-- <div class="col-md-6">
+                        <label class="form-label muted">Status Preview</label>
+                        <input class="form-control" name="" [(ngModel)]="eventObj." value="(Auto) Upcoming / Completed" disabled>
+                    </div> -->
+
+                    <div class="col-12 d-flex gap-2 justify-content-end mt-2">
+                        <a routerLink="/event-list" class="btn btn-outline-glass">Cancel</a>
+                        @if(eventId() === "0") {
+                        <button [disabled]="eventForm.invalid" (click)="createEvent()" class="btn btn-gradient">Create
+                            Event</button>
+                        }
+                        @else {
+                        <button [disabled]="eventForm.invalid" (click)="updateEvent()" class="btn btn-gradient">Update
+                            Event</button>
+                        }
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>

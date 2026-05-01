@@ -1,0 +1,29 @@
+[
+  {
+    "Id": "df54cf01-e970-48a0-bf98-344b2524b1b7",
+    "Name": "AI Innovation Hackathon",
+    "ShortDescription": "Build AI solutions in 48 hours",
+    "Description": "Build real-world AI solutions in 48 hours. Mentorship, prizes \u0026 networking.",
+    "MaxNoOfParticipants": 40,
+    "StartDate": "2026-01-30T00:00:00",
+    "EndDate": "2026-02-06T00:00:00"
+  },
+  {
+    "Id": "7f0f4300-0cc8-4c2d-923f-1e816c16066b",
+    "Name": "Full\u2011Stack Bootcamp",
+    "ShortDescription": "HTML, Bootstrap, Angular basics, APIs.",
+    "Description": "Hands-on sessions: HTML, Bootstrap, Angular basics, APIs, deployment.",
+    "MaxNoOfParticipants": 50,
+    "StartDate": "2026-02-03T00:00:00",
+    "EndDate": "2026-02-06T00:00:00"
+  },
+  {
+    "Id": "7894c0aa-26c0-4f9b-a69f-69eb9db25260",
+    "Name": "UI/UX Design Sprint",
+    "ShortDescription": "Create a product UI in a day",
+    "Description": "Create a product UI in a day: wireframes, prototype, usability testi",
+    "MaxNoOfParticipants": 100,
+    "StartDate": "2026-02-09T00:00:00",
+    "EndDate": "2026-02-13T00:00:00"
+  }
+]

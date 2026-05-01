@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "d5b88c46-5b01-45b9-93b8-5b0e73b568aa",
+    "EventId": "7894c0aa-26c0-4f9b-a69f-69eb9db25260",
+    "UserId": "2244ba64-bdb9-41e4-a6dd-a8ea9abdf744",
+    "UserName": "User1",
+    "Email": "user1@gmail.com",
+    "CollegeName": "Mepco",
+    "RollNo": "12345",
+    "PhoneNo": "1234568971"
+  }
+]

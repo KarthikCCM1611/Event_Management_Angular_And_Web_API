@@ -1,0 +1,169 @@
+<main class="container container-narrow py-4">
+    <div class="row g-4">
+
+        <!-- EVENT DETAILS -->
+        <div class="col-12">
+            <div class="card card-glass" data-event-details data-start="2026-01-10" data-end="2026-01-12"
+                data-winner="Team Phoenix (Karthik, Priya)">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                        <div>
+                            <h2 class="mb-1">{{eventSummaryObj()?.name}}</h2>
+                            <p class="muted mb-2">{{eventSummaryObj()?.shortDescription}}</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge badge-soft" data-status data-start="2026-01-10"
+                                data-end="2026-01-12"></span>
+                            <div class="muted small mt-1">Max Participants:
+                                <b>{{eventSummaryObj()?.maxNoOfParticipants}}</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-opacity-25">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="kpi">
+                                <div class="fw-bold muted">Start Date</div>
+                                <div class="muted">{{eventSummaryObj()?.startDate | date}}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="kpi">
+                                <div class="fw-bold muted">End Date</div>
+                                <div class="muted">{{eventSummaryObj()?.endDate | date}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <h5 class="mb-2 muted">Description</h5>
+                        <p class="muted mb-0">
+                            {{eventSummaryObj()?.description}}
+                        </p>
+                    </div>
+
+                    <!-- ✅ WINNER SECTION (Only shows if event is Completed) -->
+                    <div id="winnerSection" class="mt-4 d-none">
+                        <div class="card card-glass"
+                            style="background: rgba(25,195,125,.10); border-color: rgba(25,195,125,.28);">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                    <div>
+                                        <div class="fw-bold" style="font-size: 1.05rem;">🏆 Winner Announced</div>
+                                        <div class="muted small">This event has completed. Congratulations to the
+                                            winner!</div>
+                                    </div>
+                                    <span class="badge badge-soft badge-complete">Completed</span>
+                                </div>
+                                <hr class="border-opacity-25">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-bold">Winner Name:</span>
+                                    <span id="winnerName" class="fw-semibold"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ✅ END WINNER SECTION -->
+
+                </div>
+            </div>
+        </div>
+
+        @if(!authSrc.isAdmin()) {
+        <div class="col-12">
+            <div class="card card-glass">
+                <div class="card-header">
+                    <h5 class="mb-0 muted">Register for this Event</h5>
+                </div>
+                <div class="card-body">
+                    <form #regForm="ngForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label muted">Student Name</label>
+                                <input class="form-control" name="name" [(ngModel)]="registerObj().userName"
+                                    placeholder="Enter student name" #name="ngModel" required>
+                                @if(name.invalid && (name.dirty || name.touched)) {
+                                <div class="mt-1 text-warning">
+                                    @if(name.errors?.['required']) {
+                                    <small>Name is required.</small>
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label muted">Email</label>
+                                <input type="text" class="form-control" name="email" [(ngModel)]="registerObj().email"
+                                    required email #email="ngModel">
+                                @if(email.invalid && (email.dirty || email.touched)) {
+                                <div class="mt-1 text-warning">
+                                    @if(email.errors?.['required']) {
+                                    <small>Email is required.</small>
+                                    }
+                                    @else if(email.errors?.['email']) {
+                                    <small>Email is not valid.</small>
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label muted">Phone No</label>
+                                <input class="form-control" name="phoneNo" [(ngModel)]="registerObj().phoneNo"
+                                    placeholder="10-digit number" maxlength="10" required #phoneNo="ngModel">
+                                @if(phoneNo.invalid && (phoneNo.dirty || phoneNo.touched)) {
+                                <div class="mt-1 text-warning">
+                                    @if(phoneNo.errors?.['required']) {
+                                    <small>Phone number is required.</small>
+                                    }
+                                </div>
+                                }
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label muted">College Name</label>
+                                <input class="form-control" name="collegeName" [(ngModel)]="registerObj().collegeName"
+                                    placeholder="Enter college name" required #collegeName="ngModel">
+                                @if(collegeName.invalid && (collegeName.dirty || collegeName.touched)) {
+                                <div class="mt-1 text-warning">
+                                    @if(collegeName.errors?.['required']) {
+                                    <small>College name is required.</small>
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label muted">Roll No </label>
+                                <input class="form-control" name="rollNo" [(ngModel)]="registerObj().rollNo"
+                                    placeholder="Enter college ID" required #rollNo="ngModel">
+                                @if(rollNo.invalid && (rollNo.dirty || rollNo.touched)) {
+                                <div class="mt-1 text-warning">
+                                    @if(rollNo.errors?.['required']) {
+                                    <small>Roll Number is required.</small>
+                                    }
+                                </div>
+                                }
+                            </div>
+
+                            <div class="col-12 d-grid d-md-flex gap-2 justify-content-md-end mt-2">
+                                <button routerLink="/home" class="btn btn-outline-glass">Back</button>
+                                <button (click)="registerEvent()" [disabled]="!authSrc.isLoggedIn() || regForm.invalid"
+                                    class="btn btn-gradient">Register Now</button>
+                            </div>
+                        </div>
+                        @if (!authSrc.isLoggedIn()) {
+                            <div class="row">
+                                <span class="text-warning small mt-3 text-center">
+                                    Please login to register this event.
+                                </span>
+                            </div>
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+        }
+
+    </div>
+</main>
+<app-toast #toast [type]="toastType()" [autohide]="true" [delay]="delay()"></app-toast>
